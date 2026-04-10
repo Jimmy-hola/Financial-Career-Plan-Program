@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 金融轉職作戰台</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b2545;
+    --gold: #c9a227;
+    --gold-light: #e8c84a;
+    --bg: #f5f6fa;
+    --white: #ffffff;
+    --gray: #8a94a6;
+    --gray-light: #e2e5ed;
+    --text: #1a2236;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(11,37,69,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: system-ui, "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  a { color: var(--gold); text-decoration: none; }
+  a:hover { text-decoration: underline; color: var(--gold-light); }
+
+  /* ── HEADER ── */
+  #hero {
+    background: linear-gradient(135deg, var(--navy) 70%, #163a6e 100%);
+    color: var(--white);
+    padding: 48px 24px 40px;
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px;
+    justify-content: space-between;
+  }
+  .hero-title h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: var(--white);
+  }
+  .hero-title h1 span { color: var(--gold); }
+  .hero-title p {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    color: #a8bcd4;
+  }
+  .countdown-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(201,162,39,0.4);
+    border-radius: var(--radius);
+    padding: 18px 28px;
+    min-width: 220px;
+  }
+  .countdown-box label {
+    display: block;
+    font-size: .8rem;
+    color: #a8bcd4;
+    margin-bottom: 6px;
+  }
+  .countdown-box select {
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 1px solid rgba(201,162,39,0.5);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: .85rem;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .countdown-box select option { background: var(--navy); }
+  .countdown-numbers { display: flex; gap: 16px; flex-wrap: wrap; }
+  .cd-item { text-align: center; }
+  .cd-item .days {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .cd-item .label { font-size: .72rem; color: #a8bcd4; margin-top: 2px; }
+
+  /* ── NAV ── */
+  #navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-inner a {
+    color: #a8bcd4;
+    padding: 14px 16px;
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    display: block;
+    transition: color .2s, border-bottom .2s;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-inner a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 52px 24px;
+  }
+  .section-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--navy);
+    border-left: 5px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 28px;
+  }
+  .section-title small {
+    display: block;
+    font-size: .82rem;
+    font-weight: 400;
+    color: var(--gray);
+    margin-top: 2px;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--gray-light); }
+
+  /* ── MILESTONE TIMELINE ── */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  @media (max-width: 768px) {
+    .timeline { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .timeline { grid-template-columns: 1fr; }
+  }
+  .milestone-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--gray-light);
+    overflow: hidden;
+  }
+  .milestone-card.phase-1 { border-top-color: #27ae60; }
+  .milestone-card.phase-2 { border-top-color: #f39c12; }
+  .milestone-card.phase-3 { border-top-color: #e67e22; }
+  .milestone-card.phase-4 { border-top-color: #e74c3c; }
+  .milestone-header {
+    padding: 16px 18px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .milestone-header:hover { background: #f8f9fc; }
+  .milestone-emoji { font-size: 1.3rem; margin-right: 8px; flex-shrink: 0; }
+  .milestone-info { flex: 1; }
+  .milestone-info h3 { font-size: .95rem; font-weight: 700; color: var(--navy); }
+  .milestone-info .period { font-size: .78rem; color: var(--gray); margin-top: 2px; }
+  .milestone-toggle { font-size: .75rem; color: var(--gray); flex-shrink: 0; margin-top: 3px; }
+  .milestone-body {
+    padding: 0 18px 16px;
+    display: none;
+  }
+  .milestone-body.open { display: block; }
+  .milestone-body p {
+    font-size: .85rem;
+    color: #4a5568;
+    margin-bottom: 10px;
+  }
+  .checklist { list-style: none; }
+  .checklist li {
+    font-size: .83rem;
+    color: var(--text);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before { content: "▸"; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform .15s, box-shadow .15s;
+    border-top: 3px solid var(--gold);
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(11,37,69,0.13); }
+  .card-name { font-weight: 700; font-size: .95rem; color: var(--navy); }
+  .card-desc { font-size: .82rem; color: var(--gray); flex: 1; }
+  .card-links { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+  .card-links a {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white) !important;
+    font-size: .75rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-align: center;
+    transition: background .15s;
+  }
+  .card-links a:hover { background: var(--gold); text-decoration: none; }
+
+  /* ── TABLE (金控 / 外商) ── */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    min-width: 560px;
+  }
+  thead { background: var(--navy); color: var(--white); }
+  thead th { padding: 12px 14px; font-size: .82rem; font-weight: 600; text-align: left; }
+  tbody tr { border-bottom: 1px solid var(--gray-light); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f8f9fc; }
+  tbody td { padding: 11px 14px; font-size: .83rem; vertical-align: top; }
+  tbody td a { color: var(--navy); font-weight: 600; }
+  tbody td a:hover { color: var(--gold); }
+  .tag {
+    display: inline-block;
+    background: rgba(201,162,39,0.12);
+    color: #7a5e08;
+    font-size: .72rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  /* ── SUB SECTIONS (證券/投信/保險) ── */
+  .subsection { margin-bottom: 32px; }
+  .subsection h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 14px;
+    padding-left: 10px;
+    border-left: 3px solid var(--gold);
+  }
+
+  /* ── QUANT SECTION ── */
+  .quant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .quant-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 18px;
+    border-left: 4px solid var(--gold);
+  }
+  .quant-card h4 { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .quant-card ul { list-style: none; }
+  .quant-card ul li {
+    font-size: .82rem;
+    color: var(--text);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+  .quant-card ul li:last-child { border-bottom: none; }
+  .quant-card ul li::before { content: "→"; color: var(--gold); flex-shrink: 0; }
+  .quant-note {
+    background: rgba(201,162,39,0.08);
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: .83rem;
+    color: #6b4f00;
+    margin-bottom: 20px;
+  }
+
+  /* ── TRACKER ── */
+  #tracker-section { background: var(--white); }
+  .tracker-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 16px; }
+  #tracker-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+  }
+  #tracker-table thead { background: var(--navy); color: var(--white); }
+  #tracker-table thead th { padding: 10px 12px; font-size: .8rem; font-weight: 600; text-align: left; white-space: nowrap; }
+  #tracker-table tbody tr { border-bottom: 1px solid var(--gray-light); }
+  #tracker-table tbody tr:hover { background: #f8f9fc; }
+  #tracker-table td { padding: 7px 8px; vertical-align: middle; }
+  #tracker-table input[type="text"], #tracker-table input[type="date"] {
+    width: 100%;
+    border: 1px solid var(--gray-light);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: .8rem;
+    font-family: inherit;
+    background: #fafbfc;
+    min-width: 80px;
+  }
+  #tracker-table input[type="text"]:focus, #tracker-table input[type="date"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--white);
+  }
+  #tracker-table select {
+    border: 1px solid var(--gray-light);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: .8rem;
+    font-family: inherit;
+    background: #fafbfc;
+    cursor: pointer;
+    width: 100%;
+    min-width: 90px;
+  }
+  #tracker-table select:focus { outline: none; border-color: var(--gold); }
+  .status-待投遞 { background: #eef2f7; }
+  .status-已投遞 { background: #e8f4fd; }
+  .status-筆試 { background: #fef9e7; }
+  .status-一面 { background: #eafaf1; }
+  .status-二面 { background: #d5f5e3; }
+  .status-Offer { background: #d4efdf; font-weight: 700; }
+  .status-婉拒 { background: #fdecea; color: #888; }
+  .status-封存 { background: #f4f4f4; color: #aaa; }
+
+  .btn-del {
+    background: none;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    color: #c0392b;
+    cursor: pointer;
+    font-size: .75rem;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+  .btn-del:hover { background: #fdecea; }
+
+  .tracker-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    padding: 9px 20px;
+    border-radius: 7px;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background .15s, color .15s;
+  }
+  .btn-primary { background: var(--navy); color: var(--white); }
+  .btn-primary:hover { background: #163a6e; }
+  .btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+  .btn-outline:hover { background: var(--navy); color: var(--white); }
+  .btn-danger { background: transparent; color: #c0392b; border: 2px solid #c0392b; }
+  .btn-danger:hover { background: #c0392b; color: var(--white); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: #a8bcd4;
+    text-align: center;
+    padding: 28px 24px;
+    font-size: .8rem;
+    line-height: 1.8;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero-inner { flex-direction: column; }
+    .countdown-box { width: 100%; }
+    .section { padding: 36px 16px; }
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 380px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     1. HERO / HEADER
+══════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-title">
+      <h1>2026 <span>金融轉職</span>作戰台</h1>
+      <p>目標 — 2026 年 7–8 月前上岸</p>
+    </div>
+    <div class="countdown-box">
+      <label>倒數目標月份</label>
+      <select id="targetSelect">
+        <option value="7">7 月上岸（2026-07-01）</option>
+        <option value="8">8 月上岸（2026-08-31）</option>
+      </select>
+      <div class="countdown-numbers">
+        <div class="cd-item">
+          <span class="days" id="cd-days">—</span>
+          <div class="label">天</div>
+        </div>
+        <div class="cd-item" style="display:flex;align-items:center;padding-bottom:18px;font-size:1.4rem;color:var(--gold)">倒數</div>
+        <div class="cd-item">
+          <span class="days" id="cd-date" style="font-size:1rem;padding-top:8px;display:block">—</span>
+          <div class="label">截止日</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     2. NAVBAR
+══════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#milestone">時程規劃</a>
+    <a href="#portals">綜合職缺入口</a>
+    <a href="#private-banks">民營金控 / 銀行</a>
+    <a href="#foreign">外商金融</a>
+    <a href="#securities">證券 / 投信 / 保險</a>
+    <a href="#quant">資料科學 / 量化</a>
+    <a href="#tracker">投遞追蹤表</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     3. MILESTONE TIMELINE
+══════════════════════════════ -->
+<div class="section" id="milestone">
+  <h2 class="section-title">
+    里程碑時程表
+    <small>以今日 2026-04-10 為起點，目標 2026-08-31 上岸</small>
+  </h2>
+  <div class="timeline" id="timeline-container"></div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════
+     4. 綜合職缺入口
+══════════════════════════════ -->
+<div class="section" id="portals">
+  <h2 class="section-title">
+    綜合職缺入口（人力銀行）
+    <small>精選 5 個，避免來源雜亂</small>
+  </h2>
+  <div class="cards-grid" id="portals-container"></div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════
+     5. 民營金控 / 銀行
+══════════════════════════════ -->
+<div class="section" id="private-banks">
+  <h2 class="section-title">
+    民營金控 / 銀行官方徵才
+    <small>直連各家官方招募頁，不經過第三方</small>
+  </h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>金控 / 銀行</th>
+          <th>亮點 / 適合看這裡的原因</th>
+          <th>備註</th>
+        </tr>
+      </thead>
+      <tbody id="private-banks-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════
+     6. 外商金融
+══════════════════════════════ -->
+<div class="section" id="foreign">
+  <h2 class="section-title">
+    外商金融
+    <small>直連各家全球職涯官網 + Taiwan 過濾，或 LinkedIn 企業頁</small>
+  </h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>機構</th>
+          <th>職涯入口</th>
+          <th>適合的機會</th>
+        </tr>
+      </thead>
+      <tbody id="foreign-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════
+     7. 證券 / 投信 / 保險 / 資產管理
+══════════════════════════════ -->
+<div class="section" id="securities">
+  <h2 class="section-title">
+    證券 / 投信 / 保險 / 資產管理
+    <small>分三小節，各附官網徵才或 104 企業頁</small>
+  </h2>
+  <div id="securities-container"></div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════
+     8. 資料科學 / 量化分析
+══════════════════════════════ -->
+<div class="section" id="quant">
+  <h2 class="section-title">
+    資料科學 / 量化分析專區
+    <small>跨平台精選關鍵字搜尋組合，適合想往量化 / DS 方向發展者</small>
+  </h2>
+  <div class="quant-note">
+    提醒：這一區的職缺標題常用英文（Quant Analyst、Risk Analytics、Data Scientist），<strong>請同時用中英關鍵字搜尋</strong>，才不會漏掉。
+  </div>
+  <div class="quant-grid" id="quant-container"></div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════════════════════════
+     9. 投遞追蹤表
+══════════════════════════════ -->
+<div class="section" id="tracker">
+  <h2 class="section-title">
+    投遞追蹤表
+    <small>資料存於瀏覽器 localStorage，重新整理不會消失</small>
+  </h2>
+  <div class="tracker-wrap">
+    <table id="tracker-table">
+      <thead>
+        <tr>
+          <th>公司</th>
+          <th>職位</th>
+          <th>來源平台</th>
+          <th>投遞日期</th>
+          <th>狀態</th>
+          <th>下一步</th>
+          <th>備註</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="tracker-tbody"></tbody>
+    </table>
+  </div>
+  <div class="tracker-actions">
+    <button class="btn btn-primary" onclick="addRow()">＋ 新增一列</button>
+    <button class="btn btn-outline" onclick="exportJSON()">匯出 JSON</button>
+    <button class="btn btn-danger" onclick="clearAll()">清空</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <strong>2026 金融轉職作戰台</strong><br>
+  資料整理日期：2026-04-10<br>
+  連結為各平台最新入口，實際職缺隨時變動，請以各平台公告為準。
+</footer>
+
+<script>
+/* ══════════════════════════════
+   DATA — 修改這裡即可新增/刪除條目
+══════════════════════════════ */
+
+const PORTALS = [
+  {
+    name: "104 人力銀行",
+    desc: "台灣職缺量最大，金融/保險類別深連結",
+    links: [
+      { label: "金融/保險類別搜尋", url: "https://www.104.com.tw/jobs/search/?cat=1001001000&area=6001001000&order=1&asc=0&page=1&mode=s&jobsource=2018indexpoc" },
+      { label: "關鍵字「金融」", url: "https://www.104.com.tw/jobs/search/?keyword=%E9%87%91%E8%9E%8D&order=1&asc=0&page=1&mode=s" }
+    ]
+  },
+  {
+    name: "Cake（CakeResume）",
+    desc: "外商 / Fintech / 新創金融友好，履歷完整更容易被看到",
+    links: [
+      { label: "Finance 職缺", url: "https://www.cake.me/jobs/finance" },
+      { label: "Fintech 職缺", url: "https://www.cake.me/jobs/fintech" }
+    ]
+  },
+  {
+    name: "Yourator",
+    desc: "新創與數位金融 MA 專區，MA 計畫聚集地",
+    links: [
+      { label: "MA 計畫專區", url: "https://www.yourator.co/events/ma-program" },
+      { label: "金融科技職缺", url: "https://www.yourator.co/categories/FinTech" }
+    ]
+  },
+  {
+    name: "1111 人力銀行",
+    desc: "傳統金融補充來源，公股銀行職缺補充",
+    links: [
+      { label: "金融/保險分類", url: "https://www.1111.com.tw/job-bank/category.asp?cat=3&t=140100" }
+    ]
+  },
+  {
+    name: "LinkedIn Taiwan",
+    desc: "外商金融與海外機會首選，外商 HR 最活躍",
+    links: [
+      { label: "金融 Taiwan 職缺", url: "https://www.linkedin.com/jobs/search/?keywords=finance&location=Taiwan&f_TPR=r2592000" },
+      { label: "銀行 Taiwan 職缺", url: "https://www.linkedin.com/jobs/search/?keywords=banking&location=Taiwan" }
+    ]
+  }
+];
+
+const PRIVATE_BANKS = [
+  {
+    name: "中國信託（CTBC）",
+    url: "https://ctbcholding.wd3.myworkdayjobs.com/zh-TW/External",
+    highlight: "MA、資料科學、量化分析皆有機會",
+    note: "Workday 系統，可設職缺通知"
+  },
+  {
+    name: "國泰金控",
+    url: "https://www.cathaygrouphr.com/",
+    highlight: "GMA / CMA / CIM 三大 MA 計畫，數數發部門 DS 機會多",
+    note: "從首頁進入 → 人才招募"
+  },
+  {
+    name: "富邦金控",
+    url: "https://www.fubon.com/financialholdings/hr/jobs.html",
+    highlight: "2026 MA 70 名，AI 團隊持續擴編",
+    note: "官方徵才頁，有 AI / 數位職缺"
+  },
+  {
+    name: "玉山金控",
+    url: "https://hr.esunfhc.com/",
+    highlight: "玉山菁英甄選，2026 年開缺 600 名，科技職缺多",
+    note: "玉山科技為旗下 IT 子公司"
+  },
+  {
+    name: "台新新光金控",
+    url: "https://tshr.taishinholdings.com.tw/",
+    highlight: "2026 合併後招 MA 80 名，適合看整合期機會",
+    note: "台新新光合併後統一招募頁"
+  },
+  {
+    name: "永豐金控",
+    url: "https://www.sinopac.com/",
+    highlight: "永豐證券量化 / 數位金融機會",
+    note: "從首頁進入 → 關於我們 → 人才招募"
+  },
+  {
+    name: "元大金控",
+    url: "https://www.yuanta.com/",
+    highlight: "證券起家，量化 / 數位轉型機會多",
+    note: "從首頁進入 → 投資人關係 → 人才招募"
+  },
+  {
+    name: "兆豐金控",
+    url: "https://www.megabank.com.tw/about/recruiting",
+    highlight: "偏公股性質但民營掛牌，補充參考",
+    note: "兆豐銀行官方招募頁"
+  },
+  {
+    name: "第一銀行",
+    url: "https://www.firstbank.com.tw/sites/fcb/touch/1565687946238",
+    highlight: "台灣主要商業銀行之一，穩健型選擇",
+    note: "官方徵才頁"
+  },
+  {
+    name: "國泰世華銀行",
+    url: "https://toucherfb.com/cathayholdings/recruit/",
+    highlight: "國泰金控旗下，數位 / 零售金融職缺多",
+    note: "獨立招募頁（含數位銀行部門）"
+  }
+];
+
+const FOREIGN_BANKS = [
+  { name: "花旗（Citi）", url: "https://jobs.citi.com/search-jobs/Taiwan", type: "外商零售 / 投行", note: "官網 Taiwan 過濾" },
+  { name: "星展 DBS", url: "https://www.dbs.com/careers/jobs/index.html?country=TW", type: "外商數位銀行龍頭", note: "官網 TW 過濾" },
+  { name: "渣打 SCB", url: "https://www.sc.com/en/careers/job-search/?country=TW", type: "外商商業 / 企金", note: "官網 TW 過濾" },
+  { name: "滙豐 HSBC", url: "https://www.linkedin.com/company/hsbc/jobs/?f_L=Taiwan", type: "外商財管 / 企金", note: "LinkedIn Taiwan Jobs" },
+  { name: "JP Morgan", url: "https://careers.jpmorgan.com/us/en/jobs?search=&location=Taiwan,TW", type: "投行 / 量化 / 科技", note: "官網 Taiwan 過濾" },
+  { name: "Morgan Stanley", url: "https://www.morganstanley.com/careers/career-opportunities-search?location=Taiwan", type: "投行 / 財富管理", note: "官網 Taiwan 過濾" },
+  { name: "Goldman Sachs", url: "https://higher.gs.com/roles?regions=Asia+Pacific&offices=Taipei", type: "投行 / Quant / 風控", note: "官網 Taipei 過濾" },
+  { name: "BlackRock", url: "https://careers.blackrock.com/job-search-results/?location=Taiwan", type: "資產管理 / Quant Research", note: "官網 Taiwan 過濾" },
+  { name: "Fidelity", url: "https://www.linkedin.com/company/fidelity-investments/jobs/?f_L=Taiwan", type: "資產管理 / 分析", note: "LinkedIn Taiwan Jobs" },
+  { name: "UBS", url: "https://www.ubs.com/global/en/careers/search-jobs.html?location=Taiwan", type: "私人銀行 / 財管", note: "官網 Taiwan 過濾" },
+  { name: "德意志銀行（Deutsche）", url: "https://careers.db.com/professionals/search-roles/#/professional/results?locationGroup=Asia+Pacific&country=Taiwan", type: "企金 / 科技 / 風控", note: "官網 APAC Taiwan 過濾" }
+];
+
+const SECURITIES = {
+  "證券": [
+    { name: "元大證券", url: "https://www.yuanta.com.tw/", note: "從首頁 → 關於元大 → 人才招募" },
+    { name: "凱基證券", url: "https://www.kgieworld.com.tw/", note: "從首頁 → 關於凱基 → 人才招募" },
+    { name: "群益金鼎證券", url: "https://www.capital.com.tw/", note: "從首頁 → 關於群益 → 人才招募" },
+    { name: "富邦證券", url: "https://www.fubon.com/securities/", note: "富邦金旗下，共用招募系統" },
+    { name: "國泰證券", url: "https://www.cathaysec.com.tw/", note: "國泰金旗下，從首頁 → 人才招募" },
+    { name: "永豐金證券", url: "https://www.sinopac.com/spgpb/", note: "永豐金旗下，從首頁 → 人才招募" }
+  ],
+  "投信 / 資產管理": [
+    { name: "元大投信", url: "https://www.yuantafunds.com/", note: "ETF 龍頭，量化 / PM 機會多" },
+    { name: "國泰投信", url: "https://www.cathaybk.com.tw/cathaybk/personal/invest/funds/", note: "從國泰官網進入投信職缺" },
+    { name: "富邦投信", url: "https://www.fubon.com/asset/", note: "富邦金旗下資管" },
+    { name: "復華投信", url: "https://www.fhtrust.com.tw/", note: "從首頁 → 人才招募" },
+    { name: "柏瑞投信", url: "https://www.pinebridge.com.tw/", note: "外商系，英文環境" },
+    { name: "安聯投信", url: "https://www.allianzgi.com.tw/", note: "外商系 Allianz GI" },
+    { name: "貝萊德（BlackRock）", url: "https://careers.blackrock.com/job-search-results/?location=Taiwan", note: "見外商金融區" }
+  ],
+  "保險": [
+    { name: "國泰人壽", url: "https://www.cathaylife.com.tw/cathaylife/about/join", note: "壽險龍頭，精算 / 數位機會多" },
+    { name: "富邦人壽", url: "https://www.fubonlife.com.tw/about/career", note: "富邦金旗下壽險" },
+    { name: "南山人壽", url: "https://www.nanshanlife.com.tw/NanshanWeb/aboutus/recruit", note: "官方招募頁" },
+    { name: "台灣人壽", url: "https://www.twlife.com.tw/", note: "從首頁 → 關於台壽 → 人才招募" },
+    { name: "中國信託人壽", url: "https://ctbcholding.wd3.myworkdayjobs.com/zh-TW/External", note: "與中信金共用 Workday" },
+    { name: "新光人壽", url: "https://www.skl.com.tw/", note: "從首頁 → 關於新光 → 人才招募" }
+  ]
+};
+
+const QUANT_CARDS = [
+  {
+    title: "104 人力銀行",
+    items: [
+      { label: "量化分析師", url: "https://www.104.com.tw/jobs/search/?keyword=%E9%87%8F%E5%8C%96%E5%88%86%E6%9E%90&cat=1001001000" },
+      { label: "資料科學家（金融類）", url: "https://www.104.com.tw/jobs/search/?keyword=%E8%B3%87%E6%96%99%E7%A7%91%E5%AD%B8&cat=1001001000" },
+      { label: "Quant / Risk", url: "https://www.104.com.tw/jobs/search/?keyword=quant&cat=1001001000" }
+    ]
+  },
+  {
+    title: "LinkedIn",
+    items: [
+      { label: "Quantitative Analyst Taiwan", url: "https://www.linkedin.com/jobs/search/?keywords=Quantitative+Analyst&location=Taiwan" },
+      { label: "Data Scientist Bank Taiwan", url: "https://www.linkedin.com/jobs/search/?keywords=Data+Scientist+Bank&location=Taiwan" },
+      { label: "Risk Analytics Taiwan", url: "https://www.linkedin.com/jobs/search/?keywords=Risk+Analytics&location=Taiwan" }
+    ]
+  },
+  {
+    title: "Cake",
+    items: [
+      { label: "quant 職缺", url: "https://www.cake.me/jobs/quant" },
+      { label: "risk analytics", url: "https://www.cake.me/jobs/risk-analytics" },
+      { label: "fraud detection", url: "https://www.cake.me/jobs/fraud-detection" }
+    ]
+  },
+  {
+    title: "特定公司量化 / DS 入口",
+    items: [
+      { label: "元大證券量化", url: "https://www.yuanta.com.tw/" },
+      { label: "國泰數數發（DS）", url: "https://www.cathaygrouphr.com/" },
+      { label: "玉山科技", url: "https://hr.esunfhc.com/" },
+      { label: "中信 AI Lab", url: "https://ctbcholding.wd3.myworkdayjobs.com/zh-TW/External" },
+      { label: "富邦 AI 團隊", url: "https://www.fubon.com/financialholdings/hr/jobs.html" }
+    ]
+  }
+];
+
+const MILESTONES = [
+  {
+    phase: 1,
+    emoji: "🟢",
+    title: "準備期",
+    period: "4 月中 ~ 4 月底",
+    summary: "打好基本功，精準鎖定目標",
+    checklist: [
+      "更新中英文履歷（Cake / LinkedIn 格式）",
+      "更新 LinkedIn 個人頁，打開求職意願",
+      "盤點作品集 / 專案（含任何量化 / DS 經驗）",
+      "研究並鎖定 3–5 個「第一志願」公司",
+      "確認各家 MA 截止日期（提前準備筆試）",
+      "加入 104、Cake、LinkedIn 職缺通知"
+    ]
+  },
+  {
+    phase: 2,
+    emoji: "🟡",
+    title: "大量投遞期",
+    period: "5 月",
+    summary: "廣撒網、精準追蹤",
+    checklist: [
+      "每週投遞民營金控、外商、證券投信 5–10 間",
+      "追蹤 104 / Cake / LinkedIn 新職缺（每週更新）",
+      "完成各家 MA 線上測驗 / 適性測驗",
+      "在投遞追蹤表記錄每筆進度",
+      "持續優化履歷（依各家 JD 微調）",
+      "若有內推機會優先安排"
+    ]
+  },
+  {
+    phase: 3,
+    emoji: "🟠",
+    title: "面試衝刺期",
+    period: "6 月",
+    summary: "集中資源準備面試",
+    checklist: [
+      "專注進入面試的公司，二輪、Case 面優先",
+      "準備金融業常見筆試（邏輯、財管、英文）",
+      "模擬 Case Study、Technical 面試",
+      "開始研究各家薪資行情 / Offer 條件",
+      "關注 6 月底前尚未錄取的公司是否補投",
+      "不合適的申請提前婉拒，留下好印象"
+    ]
+  },
+  {
+    phase: 4,
+    emoji: "🔴",
+    title: "Offer 決策期",
+    period: "7 月 ~ 8 月",
+    summary: "收斂、談薪、上岸",
+    checklist: [
+      "比較手中 Offer（薪資、部門、發展性）",
+      "與 HR 談薪資、到職日",
+      "提出離職申請，完成交接",
+      "7 / 8 月正式報到上岸",
+      "婉拒其他 Offer，保持良好關係",
+      "更新 LinkedIn 現職資訊"
+    ]
+  }
+];
+
+const SAMPLE_ROWS = [
+  { company: "中國信託（CTBC）", position: "2026 MA 培訓計畫", source: "官網 Workday", date: "2026-05-01", status: "待投遞", next: "確認截止日期", note: "優先志願，資料科學組" },
+  { company: "國泰金控", position: "GMA 儲備幹部", source: "官網", date: "2026-05-03", status: "待投遞", next: "準備英文履歷", note: "CIM 量化組也可考慮" },
+  { company: "玉山金控", position: "玉山菁英甄選", source: "官網", date: "2026-05-10", status: "待投遞", next: "注意報名起始日", note: "科技 / 金融兩組都投" }
+];
+
+const STATUS_OPTIONS = ["待投遞", "已投遞", "筆試", "一面", "二面", "Offer", "婉拒", "封存"];
+
+/* ══════════════════════════════
+   RENDER FUNCTIONS
+══════════════════════════════ */
+
+function renderTimeline() {
+  const container = document.getElementById("timeline-container");
+  MILESTONES.forEach(m => {
+    const card = document.createElement("div");
+    card.className = `milestone-card phase-${m.phase}`;
+    card.innerHTML = `
+      <div class="milestone-header" onclick="toggleMilestone(this)">
+        <span class="milestone-emoji">${m.emoji}</span>
+        <div class="milestone-info">
+          <h3>${m.title}</h3>
+          <div class="period">${m.period}</div>
+        </div>
+        <span class="milestone-toggle">▼</span>
+      </div>
+      <div class="milestone-body">
+        <p>${m.summary}</p>
+        <ul class="checklist">
+          ${m.checklist.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleMilestone(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector(".milestone-toggle");
+  body.classList.toggle("open");
+  toggle.textContent = body.classList.contains("open") ? "▲" : "▼";
+}
+
+function renderPortals() {
+  const container = document.getElementById("portals-container");
+  PORTALS.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="card-name">${p.name}</div>
+      <div class="card-desc">${p.desc}</div>
+      <div class="card-links">
+        ${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("")}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function renderPrivateBanks() {
+  const tbody = document.getElementById("private-banks-tbody");
+  PRIVATE_BANKS.forEach(b => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><a href="${b.url}" target="_blank" rel="noopener">${b.name}</a></td>
+      <td>${b.highlight}</td>
+      <td><span style="color:var(--gray);font-size:.78rem">${b.note}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderForeignBanks() {
+  const tbody = document.getElementById("foreign-tbody");
+  FOREIGN_BANKS.forEach(b => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${b.name}</strong></td>
+      <td><a href="${b.url}" target="_blank" rel="noopener">${b.note}</a></td>
+      <td><span class="tag">${b.type}</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderSecurities() {
+  const container = document.getElementById("securities-container");
+  for (const [category, items] of Object.entries(SECURITIES)) {
+    const section = document.createElement("div");
+    section.className = "subsection";
+    section.innerHTML = `<h3>${category}</h3>`;
+    const tableWrap = document.createElement("div");
+    tableWrap.className = "table-wrap";
+    const table = document.createElement("table");
+    table.innerHTML = `
+      <thead><tr><th>機構</th><th>連結 / 備註</th></tr></thead>
+      <tbody>
+        ${items.map(i => `
+          <tr>
+            <td><a href="${i.url}" target="_blank" rel="noopener">${i.name}</a></td>
+            <td style="color:var(--gray);font-size:.8rem">${i.note}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    `;
+    tableWrap.appendChild(table);
+    section.appendChild(tableWrap);
+    container.appendChild(section);
+  }
+}
+
+function renderQuant() {
+  const container = document.getElementById("quant-container");
+  QUANT_CARDS.forEach(card => {
+    const div = document.createElement("div");
+    div.className = "quant-card";
+    div.innerHTML = `
+      <h4>${card.title}</h4>
+      <ul>
+        ${card.items.map(i => `
+          <li><a href="${i.url}" target="_blank" rel="noopener">${i.label}</a></li>
+        `).join("")}
+      </ul>
+    `;
+    container.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════
+   TRACKER (localStorage)
+══════════════════════════════ */
+
+const STORAGE_KEY = "fcp_applications";
+const TARGET_KEY  = "fcp_target_month";
+
+let applications = [];
+
+function loadApplications() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try { applications = JSON.parse(saved); } catch { applications = []; }
+  }
+  if (applications.length === 0) {
+    applications = SAMPLE_ROWS.map(r => Object.assign({ id: genId() }, r));
+  }
+  renderTracker();
+}
+
+function saveApplications() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(applications));
+}
+
+function genId() {
+  return "_" + Math.random().toString(36).slice(2, 9);
+}
+
+function renderTracker() {
+  const tbody = document.getElementById("tracker-tbody");
+  tbody.innerHTML = "";
+  applications.forEach(app => {
+    const tr = document.createElement("tr");
+    tr.dataset.id = app.id;
+    tr.innerHTML = `
+      <td><input type="text" value="${esc(app.company)}" data-field="company" onchange="updateField(this)"></td>
+      <td><input type="text" value="${esc(app.position)}" data-field="position" onchange="updateField(this)"></td>
+      <td><input type="text" value="${esc(app.source)}" data-field="source" onchange="updateField(this)" style="min-width:90px"></td>
+      <td><input type="date" value="${esc(app.date)}" data-field="date" onchange="updateField(this)" style="min-width:120px"></td>
+      <td>
+        <select data-field="status" onchange="updateField(this)">
+          ${STATUS_OPTIONS.map(s => `<option value="${s}" ${s === app.status ? "selected" : ""}>${s}</option>`).join("")}
+        </select>
+      </td>
+      <td><input type="text" value="${esc(app.next)}" data-field="next" onchange="updateField(this)"></td>
+      <td><input type="text" value="${esc(app.note)}" data-field="note" onchange="updateField(this)"></td>
+      <td><button class="btn-del" onclick="deleteRow('${app.id}')">刪除</button></td>
+    `;
+    tbody.appendChild(tr);
+    applyStatusColor(tr, app.status);
+  });
+}
+
+function esc(str) {
+  return (str || "").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function updateField(el) {
+  const tr = el.closest("tr");
+  const id = tr.dataset.id;
+  const field = el.dataset.field;
+  const app = applications.find(a => a.id === id);
+  if (app) {
+    app[field] = el.value;
+    saveApplications();
+    if (field === "status") applyStatusColor(tr, el.value);
+  }
+}
+
+function applyStatusColor(tr, status) {
+  tr.className = "status-" + status;
+}
+
+function addRow() {
+  const newApp = { id: genId(), company: "", position: "", source: "", date: "", status: "待投遞", next: "", note: "" };
+  applications.push(newApp);
+  saveApplications();
+  renderTracker();
+  // focus first input of new row
+  const tbody = document.getElementById("tracker-tbody");
+  const lastRow = tbody.lastElementChild;
+  if (lastRow) lastRow.querySelector("input").focus();
+}
+
+function deleteRow(id) {
+  applications = applications.filter(a => a.id !== id);
+  saveApplications();
+  renderTracker();
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(applications, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "fcp_applications_" + new Date().toISOString().slice(0, 10) + ".json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearAll() {
+  if (confirm("確定要清空所有投遞紀錄嗎？此動作無法復原。")) {
+    applications = [];
+    saveApplications();
+    renderTracker();
+  }
+}
+
+/* ══════════════════════════════
+   COUNTDOWN
+══════════════════════════════ */
+
+const TARGET_DATES = {
+  7: new Date("2026-07-01T00:00:00+08:00"),
+  8: new Date("2026-08-31T23:59:59+08:00")
+};
+
+function updateCountdown() {
+  const month = parseInt(document.getElementById("targetSelect").value, 10);
+  const target = TARGET_DATES[month];
+  const now = new Date();
+  const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  document.getElementById("cd-days").textContent = diff > 0 ? diff : 0;
+  document.getElementById("cd-date").textContent = month === 7 ? "2026-07-01" : "2026-08-31";
+  localStorage.setItem(TARGET_KEY, month);
+}
+
+document.getElementById("targetSelect").addEventListener("change", updateCountdown);
+
+/* ══════════════════════════════
+   INIT
+══════════════════════════════ */
+
+(function init() {
+  // restore target month
+  const savedMonth = localStorage.getItem(TARGET_KEY);
+  if (savedMonth && (savedMonth === "7" || savedMonth === "8")) {
+    document.getElementById("targetSelect").value = savedMonth;
+  }
+
+  renderTimeline();
+  renderPortals();
+  renderPrivateBanks();
+  renderForeignBanks();
+  renderSecurities();
+  renderQuant();
+  loadApplications();
+  updateCountdown();
+
+  // update countdown every second
+  setInterval(updateCountdown, 1000);
+})();
+</script>
+</body>
+</html>
